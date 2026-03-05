@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hexanas Waves</title>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<style>
+body {
+    margin:0;
+    padding:0;
+    background:#355872;
+    font-family:Arial, sans-serif;
+    height:100vh;
+    position:relative;
+}
+
+/* NAVBAR */
+.navbar {
+    position:absolute;
+    top:10px;
+    left:100px;
+    display:flex;
+    gap:20px;
+}
+
+.nav-btn {
+    padding:10px 18px;
+    border:3px solid black;
+    background:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.nav-btn:hover { background:#eeeeff; }
+
+.section { display:none; }
+.active { display:block; }
+
+/* HOME CONTENT */
+.welcome-box {
+    position:absolute;
+    top:60px;
+    left:120px;
+    width:200px;
+    height:80px;
+    border:4px solid black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:bold;
+    background:#7AAACE;
+}
+
+.text-box {
+    position:absolute;
+    top:180px;
+    left:100px;
+    width:600px;
+    height:250px;
+    border:4px solid black;
+    padding:20px;
+    font-size:18px;
+    background:white;
+}
+
+.button-container {
+    position:absolute;
+    top:460px;
+    left:100px;
+    display:flex;
+    gap:20px;
+}
+
+button {
+    padding:12px 20px;
+    font-size:16px;
+    border:3px solid black;
+    background:#7AAACE;
+    cursor:pointer;
+}
+
+button:hover { background:#eeeeff; }
+
+/* CHAT */
+.chat-container {
+    position:absolute;
+    top:530px;
+    left:100px;
+    width:600px;
+    border:4px solid black;
+    background:white;
+    padding:10px;
+}
+
+.chat-messages {
+    height:150px;
+    overflow-y:auto;
+    border:2px solid black;
+    padding:10px;
+    margin-bottom:10px;
+    background:#f8f8ff;
+    scroll-behavior:smooth;
+}
+
+.chat-input {
+    display:flex;
+    gap:10px;
+}
+
+.chat-input input {
+    flex:1;
+    padding:8px;
+    border:2px solid black;
+    font-size:14px;
+}
+
+.chat-input button {
+    padding:8px 15px;
+    border:2px solid black;
+    background:#ddddff;
+}
+
+.username {
+    font-weight:bold;
+    color:darkblue;
+}
+
+/* SONIC */
+.sonic-img {
+    position:absolute;
+    top:160px;
+    left:730px;
+    width:220px;
+}
+
+.sonic-controls {
+    position:absolute;
+    top:400px;
+    left:730px;
+}
+
+.sonic-bubble {
+    position:absolute;
+    top:110px;
+    left:690px;
+    width:250px;
+    min-height:60px;
+    padding:10px;
+    background:#7AAACE;
+    border:3px solid black;
+    border-radius:10px;
+    display:none;
+    font-weight:bold;
+}
+
+/* ABOUT / BLOG */
+.info-box {
+    position:absolute;
+    top:150px;
+    left:150px;
+    width:600px;
+    padding:20px;
+    border:4px solid black;
+    background:white;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="navbar">
+    <div class="nav-btn" onclick="showSection('home')">Home</div>
+    <div class="nav-btn" onclick="showSection('about')">About</div>
+    <div class="nav-btn" onclick="showSection('blog')">Blog</div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="section active">
+
+<div class="welcome-box">WELCOME!</div>
+
+<div class="text-box">
+welcome to my bad website!, everything is still in working progress!. i got interested in making websites eversince my school taught us about html and now im confident enough to make one! (even if its bad) feel free to explore more in this bad website and find out more of me in the process! until next time!- Toodles!. (Sonic Vector By Pesme)
+    
+</div>
+
+<div class="button-container">
+    <button onclick="showRoblox()">Roblox Account</button>
+    <button onclick="showBF()">Who's your bf?</button>
+</div>
+
+<div class="chat-container">
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<img src="https://www.nicepng.com/png/full/440-4401581_sonic-vector-by-pesme-modern-sonic-the-hedgehog.png" alt="Sonic" class="sonic-img">
+
+<div class="sonic-controls">
+    <button onclick="talkToSonic()">Talk to Sonic</button>
+</div>
+
+<div id="sonicBubble" class="sonic-bubble"></div>
+
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+<div class="info-box">
+<h2>About</h2>
+<p>sup dudes!, im Hexanas!. call me hex for short! This is my introduction webstie!. Im an artist and mostly posted doodles because i usually get tired on coloring very fast, im in the cookie run, Sonic, Pokemon, Mha, Winx Club, etc. i like roblox cuz theres a lot of gamez in it. i like silksong cuz ya know? its cool. hope i will get to know you guys more!.</p>
+</div>
+</div>
+
+<!-- BLOG -->
+<div id="blog" class="section">
+<div class="info-box">
+<h2>Blog</h2>
+<p>More updates coming soon!</p>
+</div>
+</div>
+
+<script>
+// 🔥 PASTE YOUR FIREBASE CONFIG HERE
+const firebaseConfig = {
+ const firebaseConfig = {
+ const firebaseConfig = {
+  apiKey: "AIzaSyBhpGtiSh3UvybSuH6zeVoR9bNEWlq3mEw",
+  authDomain: "hexanassite.firebaseapp.com",
+  projectId: "hexanassite",
+  storageBucket: "hexanassite.firebasestorage.app",
+  messagingSenderId: "538414571482",
+  appId: "1:538414571482:web:30396b8bac61a945c2aae3",
+  measurementId: "G-T7YT0Z702S"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+let username = "";
+
+window.onload = function() {
+    username = prompt("Enter your username:") || "Guest";
+    loadMessages();
+};
+
+function showSection(id){
+    document.querySelectorAll(".section").forEach(sec=>sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function showRoblox(){ alert("Kengobenimaru01"); }
+function showBF(){ alert("SONIC!!"); }
+
+// CHAT
+function sendMessage(){
+    const input=document.getElementById("chatInput");
+    if(input.value.trim()==="") return;
+
+    db.ref("messages").push({
+        username:username,
+        text:input.value,
+        timestamp:Date.now()
+    });
+
+    input.value="";
+}
+
+function loadMessages(){
+    const messagesDiv=document.getElementById("chatMessages");
+
+    db.ref("messages").on("child_added", snapshot=>{
+        const msg=snapshot.val();
+        const p=document.createElement("p");
+        p.innerHTML="<span class='username'>"+msg.username+":</span> "+msg.text;
+        messagesDiv.appendChild(p);
+        messagesDiv.scrollTop=messagesDiv.scrollHeight;
+    });
+}
+
+document.getElementById("chatInput").addEventListener("keypress",function(e){
+    if(e.key==="Enter") sendMessage();
+});
+
+// SONIC TALK
+function talkToSonic(){
+    const bubble=document.getElementById("sonicBubble");
+    const lines=[
+        "You're too slow!",
+        "Gotta go fast!",
+        "Ready for adventure?",
+        "That was easy!",
+        "Let's roll!"
+    ];
+    const random=lines[Math.floor(Math.random()*lines.length)];
+    bubble.innerText=random;
+    bubble.style.display="block";
+
+    setTimeout(()=>{ bubble.style.display="none"; },3000);
+}
+</script>
+
+</body>
+</html>
